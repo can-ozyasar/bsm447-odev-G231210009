@@ -39,3 +39,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# odev dosyasi ve yerel plan
+*.pdf
+COMMIT_PLANI.md
