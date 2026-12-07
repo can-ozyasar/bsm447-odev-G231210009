@@ -29,13 +29,16 @@ export default function ListScreen({ navigation }) {
     setErrorMsg(null);
     try {
       const response = await fetch(API_URL);
+      if (response.status === 429) {
+        throw new Error('CoinGecko istek limiti aşıldı, biraz bekleyip tekrar deneyin.');
+      }
       if (!response.ok) {
         throw new Error('Veri alınamadı (Hata kodu: ' + response.status + ')');
       }
       const data = await response.json();
       setCoins(data);
     } catch (err) {
-      setErrorMsg('Veriler yüklenirken bir sorun oluştu.');
+      setErrorMsg(err.message || 'Veriler yüklenirken bir sorun oluştu.');
     } finally {
       setLoading(false);
     }
