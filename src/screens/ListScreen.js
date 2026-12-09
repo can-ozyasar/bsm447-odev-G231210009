@@ -36,7 +36,7 @@ export default function ListScreen({ navigation }) {
         throw new Error('Veri alınamadı (Hata kodu: ' + response.status + ')');
       }
       const data = await response.json();
-      setCoins(data);
+      setCoins(Array.isArray(data) ? data : []);
     } catch (err) {
       setErrorMsg(err.message || 'Veriler yüklenirken bir sorun oluştu.');
     } finally {
@@ -45,7 +45,7 @@ export default function ListScreen({ navigation }) {
   }
 
   const filteredCoins = coins.filter((item) =>
-    item.name.toLowerCase().includes(searchText.toLowerCase())
+    (item.name || '').toLowerCase().includes(searchText.toLowerCase())
   );
 
   function renderItem({ item }) {
@@ -100,6 +100,9 @@ export default function ListScreen({ navigation }) {
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         contentContainerStyle={styles.listContent}
+        ListEmptyComponent={
+          <Text style={styles.emptySearchText}>Sonuç bulunamadı.</Text>
+        }
       />
     </View>
   );
@@ -151,6 +154,12 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 12,
     paddingBottom: 16,
+  },
+  emptySearchText: {
+    textAlign: 'center',
+    color: '#64748b',
+    fontSize: 15,
+    marginTop: 24,
   },
   card: {
     flexDirection: 'row',
