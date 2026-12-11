@@ -1,5 +1,5 @@
 export function formatPrice(value) {
-  if (value === null || value === undefined) {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) {
     return '-';
   }
 
@@ -14,7 +14,7 @@ export function formatPrice(value) {
 }
 
 export function formatLargeNumber(value) {
-  if (value === null || value === undefined) {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) {
     return '-';
   }
 

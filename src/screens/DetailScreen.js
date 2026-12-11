@@ -11,8 +11,12 @@ import { useSaved } from '../context/SavedContext';
 import { formatLargeNumber, formatPrice } from '../utils/format';
 
 export default function DetailScreen({ route }) {
-  const { coin } = route.params;
+  const coin = route.params?.coin;
   const { isSaved, toggleSave } = useSaved();
+
+  if (!coin) {
+    return null;
+  }
 
   const saved = isSaved(coin.id);
   const change = coin.price_change_percentage_24h;
