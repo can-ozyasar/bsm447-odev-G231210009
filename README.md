@@ -14,7 +14,7 @@
 
 ## APK ve Ekran Kaydı
 
-- **APK Bağlantısı:** *(EAS build sonrası bağlantı eklenecek)*
+- **APK Bağlantısı:** https://expo.dev/accounts/canoz/projects/kripto-takip/builds/34130034-52d7-4dae-bbfb-69d7bd69b4ff
 - **Ekran Kaydı (maks. 1 dk):** *(Video bağlantısı eklenecek)*
 
 ## Çalıştırma
