@@ -9,6 +9,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { formatPrice } from '../utils/format';
 
 const API_URL =
@@ -30,15 +31,17 @@ export default function ListScreen({ navigation }) {
     try {
       const response = await fetch(API_URL);
       if (response.status === 429) {
-        throw new Error('CoinGecko istek limiti aşıldı, biraz bekleyip tekrar deneyin.');
+        setErrorMsg('CoinGecko istek limiti aşıldı, biraz bekleyip tekrar deneyin.');
+        return;
       }
       if (!response.ok) {
-        throw new Error('Veri alınamadı (Hata kodu: ' + response.status + ')');
+        setErrorMsg('Veri alınamadı (Hata kodu: ' + response.status + ')');
+        return;
       }
       const data = await response.json();
       setCoins(Array.isArray(data) ? data : []);
     } catch (err) {
-      setErrorMsg(err.message || 'Veriler yüklenirken bir sorun oluştu.');
+      setErrorMsg('Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.');
     } finally {
       setLoading(false);
     }
@@ -76,6 +79,7 @@ export default function ListScreen({ navigation }) {
   if (errorMsg) {
     return (
       <View style={styles.center}>
+        <Ionicons name="cloud-offline-outline" size={48} color="#dc2626" style={styles.errorIcon} />
         <Text style={styles.errorText}>{errorMsg}</Text>
         <Pressable style={styles.retryButton} onPress={fetchCoins}>
           <Text style={styles.retryText}>Tekrar Dene</Text>
@@ -124,6 +128,9 @@ const styles = StyleSheet.create({
     marginTop: 10,
     fontSize: 15,
     color: '#475569',
+  },
+  errorIcon: {
+    marginBottom: 10,
   },
   errorText: {
     fontSize: 15,
