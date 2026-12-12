@@ -10,12 +10,12 @@
 
 | Liste | Detay | Kaydedilenler |
 | --- | --- | --- |
-| *(Liste ekran görüntüsü eklenecek)* | *(Detay ekran görüntüsü eklenecek)* | *(Kaydedilenler ekran görüntüsü eklenecek)* |
+| ![Liste](./screenshots/liste.png) | ![Detay](./screenshots/detay.png) | ![Kaydedilenler](./screenshots/kaydedilenler.png) |
 
 ## APK ve Ekran Kaydı
 
-- **APK Bağlantısı:** https://expo.dev/accounts/canoz/projects/kripto-takip/builds/b6d195c4-4d3c-4a35-8275-a29ccd51fcf5
-- **Ekran Kaydı (maks. 1 dk):** *(Video bağlantısı eklenecek)*
+- **APK Bağlantısı:** https://expo.dev/accounts/canoz/projects/kripto-takip/builds/999f9eb1-8b6d-4916-92f3-819131e0db37
+- **Ekran Kaydı (maks. 1 dk):** [Uygulama Ekran Kaydı (24 sn)](https://github.com/can-ozyasar/bsm447-odev-G231210009/blob/master/screenshots/ekran_kaydi.mp4)
 
 ## Çalıştırma
 
