@@ -93,6 +93,7 @@ export default function ListScreen({ navigation }) {
       <TextInput
         style={styles.searchInput}
         placeholder="Coin ara..."
+        placeholderTextColor="#94a3b8"
         value={searchText}
         onChangeText={setSearchText}
         autoCapitalize="none"
@@ -157,6 +158,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#cbd5e1',
     fontSize: 15,
+    color: '#0f172a',
   },
   listContent: {
     paddingHorizontal: 12,
