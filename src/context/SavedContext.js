@@ -43,14 +43,14 @@ export function SavedProvider({ children }) {
       return;
     }
 
-    setSavedCoins((prev) => {
-      const exists = prev.some((item) => item.id === coin.id);
-      const updatedList = exists
-        ? prev.filter((item) => item.id !== coin.id)
-        : [...prev, coin];
-      saveToStorage(updatedList);
-      return updatedList;
-    });
+    let updatedList;
+    if (isSaved(coin.id)) {
+      updatedList = savedCoins.filter((item) => item.id !== coin.id);
+    } else {
+      updatedList = [...savedCoins, coin];
+    }
+    setSavedCoins(updatedList);
+    saveToStorage(updatedList);
   }
 
   return (
