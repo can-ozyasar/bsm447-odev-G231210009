@@ -16,7 +16,10 @@ export function SavedProvider({ children }) {
     try {
       const json = await AsyncStorage.getItem(STORAGE_KEY);
       if (json !== null) {
-        setSavedCoins(JSON.parse(json));
+        const parsed = JSON.parse(json);
+        if (Array.isArray(parsed)) {
+          setSavedCoins(parsed);
+        }
       }
     } catch (error) {
       console.log('Kaydedilenler okunamadı:', error);
@@ -36,14 +39,18 @@ export function SavedProvider({ children }) {
   }
 
   function toggleSave(coin) {
-    let updatedList;
-    if (isSaved(coin.id)) {
-      updatedList = savedCoins.filter((item) => item.id !== coin.id);
-    } else {
-      updatedList = [...savedCoins, coin];
+    if (!coin || !coin.id) {
+      return;
     }
-    setSavedCoins(updatedList);
-    saveToStorage(updatedList);
+
+    setSavedCoins((prev) => {
+      const exists = prev.some((item) => item.id === coin.id);
+      const updatedList = exists
+        ? prev.filter((item) => item.id !== coin.id)
+        : [...prev, coin];
+      saveToStorage(updatedList);
+      return updatedList;
+    });
   }
 
   return (
