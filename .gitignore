@@ -42,4 +42,5 @@ yarn-error.*
 
 # odev dosyasi ve yerel plan
 *.pdf
+*.zip
 COMMIT_PLANI.md
